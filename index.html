@@ -3,37 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task Manager - Demo</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>My Tasks</title>
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    
 </head>
 <body>
-    <div id="root"></div>
+    <div class="container">
+        <div class="header">
+            <h1>Task Manager</h1>
+            <p>Keep track of what needs doing</p>
+            <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+        </div>
 
-    <!-- React & Babel -->
-    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+        <div class="add-task">
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="What needs to be done?">
+                <button id="addBtn">Add</button>
+            </div>
+            <div class="priority-group">
+                <span>Priority:</span>
+                <button class="priority-btn low" data-priority="low">Low</button>
+                <button class="priority-btn medium" data-priority="medium">Medium</button>
+                <button class="priority-btn high" data-priority="high">High</button>
+            </div>
+        </div>
 
-    <!-- MUI v5 UMD + Emotion -->
-    <script src="https://unpkg.com/@emotion/react@11.11.4/dist/emotion-react.umd.min.js" crossorigin></script>
-    <script src="https://unpkg.com/@emotion/styled@11.11.5/dist/emotion-styled.umd.min.js" crossorigin></script>
-    <script src="https://unpkg.com/@mui/material@5.15.14/umd/material.development.js" crossorigin></script>
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Done</button>
+            <input type="text" class="search-box" id="searchBox" placeholder="Search tasks...">
+        </div>
 
-    <!-- Drag & Drop -->
-    <script src="https://unpkg.com/sortablejs@1.15.0/Sortable.min.js"></script>
+        <div class="tasks-list" id="tasksList">
+            <div class="empty-state">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 11l3 3L22 4"></path>
+                    <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path>
+                </svg>
+                <p>No tasks yet. Add one above!</p>
+            </div>
+        </div>
 
-    <!-- Firebase (optional) -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
-    <script src="firebase.js"></script>
+        <div class="stats">
+            <div>
+                <span id="totalTasks">0 tasks</span>
+                <span style="margin: 0 8px">•</span>
+                <span id="completedTasks">0 completed</span>
+            </div>
+            <button class="clear-completed" onclick="clearCompleted()">Clear Completed</button>
+        </div>
+    </div>
 
-    <!-- App -->
-    <script type="text/babel" data-presets="react" src="app.jsx"></script>
+    <div class="edit-modal" id="editModal">
+        <div class="modal-content">
+            <h3>Edit Task</h3>
+            <input type="text" id="editInput" placeholder="Task description">
+            <div class="modal-actions">
+                <button class="modal-btn cancel" onclick="closeEditModal()">Cancel</button>
+                <button class="modal-btn save" onclick="saveEdit()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js">
+        
+    </script>
+  
 </body>
 </html>
-
-
